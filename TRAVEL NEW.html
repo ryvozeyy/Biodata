@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Gaya tambahan untuk transisi yang halus */
+        body { transition: background-color 0.3s, color 0.3s; }
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            background-color: #3b82f6; /* bg-blue-600 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <div class="flex flex-col min-h-screen">
+        <!-- Header & Navbar Tunggal -->
+        <header class="bg-gray-800 shadow-md sticky top-0 z-10">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" data-page="home" class="nav-link-brand text-2xl font-bold text-blue-400">TravelDash</a>
+                <div id="navbar-links" class="hidden md:flex space-x-6 items-center">
+                    <a href="#" data-page="home" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="#" data-page="destinasi" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Destinasi</a>
+                    <a href="#" data-page="paket" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Paket Travel</a>
+                    <a href="#" data-page="booking" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Booking</a>
+                    <a href="#" data-page="wishlist" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Wishlist</a>
+                    <a href="#" data-page="laporan" class="nav-link text-gray-300 hover:bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Laporan</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Container untuk Semua Halaman -->
+        <div id="page-container">
+
+            <!-- Halaman Home -->
+            <main id="page-home" class="page-content flex-grow container mx-auto p-6">
+                <section>
+                    <h1 class="text-3xl font-bold mb-6">Destinasi Populer</h1>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Kartu Destinasi Bali -->
+                        <div class="bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                            <div class="h-48 bg-blue-900 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">Bali, Indonesia</h3>
+                                <p class="text-gray-400 text-sm mb-4">Pulau Dewata yang terkenal dengan pantai, pura, dan budayanya yang kaya.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-lg text-blue-400">Rp 5.000.000</span>
+                                    <a href="#" data-page="destinasi" class="nav-link-inline bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Lihat Detail</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Kartu Destinasi Kyoto -->
+                        <div class="bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                            <div class="h-48 bg-green-900 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">Kyoto, Jepang</h3>
+                                <p class="text-gray-400 text-sm mb-4">Kota bersejarah dengan kuil-kuil indah, taman zen, dan geisha.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-lg text-blue-400">Rp 15.000.000</span>
+                                    <a href="#" data-page="destinasi" class="nav-link-inline bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Lihat Detail</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Kartu Destinasi Raja Ampat -->
+                        <div class="bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                           <div class="h-48 bg-yellow-900 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">Raja Ampat, Indonesia</h3>
+                                <p class="text-gray-400 text-sm mb-4">Surga bawah laut dengan keanekaragaman hayati laut yang luar biasa.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-lg text-blue-400">Rp 12.000.000</span>
+                                    <a href="#" data-page="destinasi" class="nav-link-inline bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Lihat Detail</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Halaman Destinasi -->
+            <main id="page-destinasi" class="page-content hidden flex-grow container mx-auto p-6">
+                 <section>
+                    <h1 class="text-3xl font-bold mb-6">Daftar Lengkap Destinasi</h1>
+                    <div class="bg-gray-800 rounded-lg shadow-md overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-gray-400 uppercase bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Nama Destinasi</th>
+                                    <th scope="col" class="px-6 py-3">Lokasi</th>
+                                    <th scope="col" class="px-6 py-3">Harga Mulai Dari</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Bali</td>
+                                    <td class="px-6 py-4">Indonesia</td>
+                                    <td class="px-6 py-4">Rp 5.000.000</td>
+                                </tr>
+                                <tr class="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Kyoto</td>
+                                    <td class="px-6 py-4">Jepang</td>
+                                    <td class="px-6 py-4">Rp 15.000.000</td>
+                                </tr>
+                                <tr class="bg-gray-800 hover:bg-gray-600">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Raja Ampat</td>
+                                    <td class="px-6 py-4">Indonesia</td>
+                                    <td class="px-6 py-4">Rp 12.000.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Halaman Paket -->
+            <main id="page-paket" class="page-content hidden flex-grow container mx-auto p-6">
+                <section>
+                    <h1 class="text-3xl font-bold mb-6">Paket Perjalanan</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-gray-800 rounded-lg shadow-md p-6">
+                             <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-pink-500">Paket Honeymoon Romantis</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <p class="font-semibold text-lg mb-2">Durasi: 7 Hari 6 Malam</p>
+                            <p class="text-gray-400 mb-4">Fasilitas: Villa pribadi dengan kolam renang, makan malam romantis, tur privat.</p>
+                            <span class="block text-xl font-bold text-blue-400">Rp 25.000.000</span>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-md p-6">
+                             <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-green-500">Paket Liburan Keluarga</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <p class="font-semibold text-lg mb-2">Durasi: 5 Hari 4 Malam</p>
+                            <p class="text-gray-400 mb-4">Fasilitas: Hotel ramah anak, tiket masuk taman hiburan, transportasi keluarga.</p>
+                            <span class="block text-xl font-bold text-blue-400">Rp 18.000.000</span>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-yellow-500">Paket Solo Backpacking</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <p class="font-semibold text-lg mb-2">Durasi: 10 Hari</p>
+                            <p class="text-gray-400 mb-4">Fasilitas: Akomodasi hostel, tiket transportasi umum, peta petualangan.</p>
+                            <span class="block text-xl font-bold text-blue-400">Rp 8.000.000</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Halaman Booking -->
+            <main id="page-booking" class="page-content hidden flex-grow container mx-auto p-6">
+                <section>
+                    <h1 class="text-3xl font-bold mb-6">Daftar Booking Anda</h1>
+                    <div class="bg-gray-800 rounded-lg shadow-md overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs uppercase bg-gray-700 text-gray-400">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Destinasi / Paket</th>
+                                    <th scope="col" class="px-6 py-3">Tanggal Booking</th>
+                                    <th scope="col" class="px-6 py-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b bg-gray-800 border-gray-700">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Paket Honeymoon Romantis</td>
+                                    <td class="px-6 py-4">20 Sep 2025</td>
+                                    <td class="px-6 py-4"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-900 text-green-300">Disetujui</span></td>
+                                </tr>
+                                <tr class="border-b bg-gray-800 border-gray-700">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Kyoto, Jepang</td>
+                                    <td class="px-6 py-4">15 Sep 2025</td>
+                                    <td class="px-6 py-4"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-900 text-yellow-300">Menunggu</span></td>
+                                </tr>
+                                <tr class="bg-gray-800">
+                                    <td class="px-6 py-4 font-medium whitespace-nowrap text-white">Bali, Indonesia</td>
+                                    <td class="px-6 py-4">01 Sep 2025</td>
+                                    <td class="px-6 py-4"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-900 text-red-300">Dibatalkan</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Halaman Wishlist -->
+            <main id="page-wishlist" class="page-content hidden flex-grow container mx-auto p-6">
+                <section>
+                    <h1 class="text-3xl font-bold mb-6">Wishlist Destinasi Anda</h1>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 rounded-lg shadow-md p-4 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg">Raja Ampat, Indonesia</h3>
+                                <p class="text-sm text-gray-400">Harga Mulai: Rp 12.000.000</p>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700">Hapus</button>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg shadow-md p-4 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg">Kyoto, Jepang</h3>
+                                <p class="text-sm text-gray-400">Harga Mulai: Rp 15.000.000</p>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700">Hapus</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Halaman Laporan -->
+            <main id="page-laporan" class="page-content hidden flex-grow container mx-auto p-6">
+                <section>
+                    <h1 class="text-3xl font-bold mb-6">Ringkasan Laporan</h1>
+                    <div class="bg-gray-800 rounded-lg shadow-md p-6">
+                        <table class="w-full text-left">
+                            <thead class="border-b border-gray-700">
+                                <tr>
+                                    <th class="py-2">Metrik</th>
+                                    <th class="py-2">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-700">
+                                    <td class="py-3 font-medium">Jumlah Booking (Bali)</td>
+                                    <td class="py-3">15 Booking</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="py-3 font-medium">Jumlah Booking (Kyoto)</td>
+                                    <td class="py-3">8 Booking</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-400">Destinasi Terpopuler</td>
+                                    <td class="py-3 font-bold text-blue-400">Bali, Indonesia</td>
+                                </tr>
+                                 <tr class="border-t border-gray-700">
+                                    <td class="py-3 font-bold text-lg">Total Pendapatan</td>
+                                    <td class="py-3 font-bold text-lg">Rp 195.000.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer Tunggal -->
+        <footer class="bg-gray-800 shadow-inner mt-8">
+            <div class="container mx-auto px-6 py-4 text-center text-gray-400">
+                <p>&copy; 2025 TravelDash. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page-content');
+            const navLinks = document.querySelectorAll('.nav-link, .nav-link-brand, .nav-link-inline');
+
+            function showPage(pageId) {
+                // Sembunyikan semua halaman
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                // Tampilkan halaman yang dipilih
+                const activePage = document.getElementById(`page-${pageId}`);
+                if (activePage) {
+                    activePage.classList.remove('hidden');
+                }
+
+                // Update status aktif di navbar
+                document.querySelectorAll('#navbar-links .nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = e.currentTarget.dataset.page;
+                    showPage(pageId);
+                });
+            });
+
+            // Inisialisasi
+            showPage('home'); // Tampilkan halaman home secara default
+        });
+    </script>
+
+</body>
+</html>
+
